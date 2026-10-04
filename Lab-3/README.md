@@ -1,4 +1,4 @@
-# Lab-2.1: How C Programs Link to the Standard Library
+# Lab-3: How C Programs Link to the Standard Library
 
 In this lab, we looked at what actually happens between writing a C program and running it, specifically how functions like `printf()`, `getpid()`, and `time()` connect to real machine code. We wrote a program that uses several C Standard Library and POSIX functions, then traced where the library code physically lives on disk, compiled the program both statically and dynamically, and inspected the resulting binaries using `readelf` and `ldd`.
 
