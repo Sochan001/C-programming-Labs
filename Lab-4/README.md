@@ -7,7 +7,7 @@ By the end of this lab, I will be able to:
 * Print the address of each variable using `%p`
 * Calculate the address difference between stack and heap
 
-##Table 1
+## Table 1
 <br>
 **Data type sizes across system architectures**
 
@@ -119,3 +119,9 @@ Address of pointer (STACK): 0x7ffe1f7847c8
 Address of data (HEAP): 0x60b70a21f010
 Value stored: 30
 ```
+
+## Conclusion and Key takeaways
+From this lab, we understood few concepts about datatypes and memory:
+* Datatypes tell the OS how much memory to allocate and how to interpret it.
+* Memory is segmented. For example, stack for locals, heap for dynamic, data/BSS for globals, text for code.
+* The OS is responsible to manange all things like tracking, allocating, protecting, and virtualizing memory.
