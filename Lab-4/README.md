@@ -7,7 +7,7 @@ By the end of this lab, I will be able to:
 * Print the address of each variable using `%p`
 * Calculate the address difference between stack and heap
 
-			##Table 1
+##Table 1
 **Data type sizes across system architectures**
 
 | Data Type | 16-bit | 32-bit | 64-bit | OS Impact |
@@ -57,6 +57,7 @@ double: 8 bytes
 long: 8 bytes
 pointer: 8 bytes
 ```
+We can observe that since the program is ran inside a 64-bit system architecture, the data sizes given of different datatypes are of 64-bit.
 
 ## Task 2: Observing Variable Addresses
 
