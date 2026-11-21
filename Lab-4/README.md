@@ -7,6 +7,20 @@ By the end of this lab, I will be able to:
 * Print the address of each variable using `%p`
 * Calculate the address difference between stack and heap
 
+			##Table 1
+**Data type sizes across system architectures**
+
+| Data Type | 16-bit | 32-bit | 64-bit | OS Impact |
+| :--- | :---: | :---: | :---: | :--- |
+| `char` | 1 byte | 1 byte | 1 byte | Consistent across architectures |
+| `short` | 2 bytes | 2 bytes | 2 bytes | Memory-efficient counters |
+| `int` | 2 bytes | 4 bytes | 4 bytes | Affects pointer arithmetic |
+| `long` | 4 bytes | 4 bytes | 8 bytes | Critical for 64-bit addressing |
+| `long long` | 8 bytes | 8 bytes | 8 bytes | Large file offsets |
+| `float` | 4 bytes | 4 bytes | 4 bytes | IEEE 754 standard |
+| `double` | 8 bytes | 8 bytes | 8 bytes | Precision calculations |
+| `pointer` | 2 bytes | 4 bytes | 8 bytes | Address space limit |
+
 ## Task 1: Observing Data Type Sizes
 
 We wrote a program that reads process information using `sizeof()`.
