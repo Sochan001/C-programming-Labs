@@ -7,7 +7,7 @@ By the end of this lab, I will be able to:
 * Print the address of each variable using `%p`
 * Calculate the address difference between stack and heap
 
-## Task 1 : : Observing Data Type Sizes
+## Task 1: Observing Data Type Sizes
 
 We wrote a program that reads process information using `sizeof()`.
 
@@ -46,3 +46,60 @@ pointer: 8 bytes
 
 ## Task 2: Observing Variable Addresses
 
+We wrote a program that will provide the variable addresses using %p.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int global_var = 150;
+int bss_var;
+
+int main() {
+        int local_var= 30;
+        static int local_static = 20;
+        int *heap_var = (int *)malloc(sizeof(int));
+        *heap_var = 500;
+        printf(".....Variable Addresses.....\n\n");
+        printf("global_var: %p (Data/BSS)\n", (void*)&global_var);
+        printf("bss_var: %p (Data/BSS)\n", (void*)&bss_var);
+        printf("local_static: %p (Data/BSS)\n", (void*)&local_static);
+        printf("heap_var ptr: %p (Stack - pointer)\n",(void*)heap_var);
+        free(heap_var);
+        return 0;
+}
+```
+**Output**
+```text
+.....Variable Addresses.....
+
+global_var: 0x65250fca9030 (Data/BSS)
+bss_var: 0x65250fca903c (Data/BSS)
+local_static: 0x65250fca9034 (Data/BSS)
+heap_var ptr: 0x65252f274010 (Stack - pointer)
+```
+
+## Task 3: Pointer and Memory Allocation
+
+In task 3, we wrote a program that prints the address of STACK and HEAP.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+        int *forheap;
+        forheap = (int *)malloc(sizeof(int));
+        *forheap = 30;
+        printf("Address of pointer (STACK): %p\n", (void*)&forheap);
+        printf("Address of data (HEAP): %p\n", (void*)forheap);
+        printf("Value stored: %d\n", *forheap);
+        return 0;
+}
+```
+**Output**
+```text
+Address of pointer (STACK): 0x7ffe1f7847c8
+Address of data (HEAP): 0x60b70a21f010
+Value stored: 30
+```
