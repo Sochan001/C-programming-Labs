@@ -8,6 +8,7 @@ By the end of this lab, I will be able to:
 * Calculate the address difference between stack and heap
 
 ##Table 1
+<br>
 **Data type sizes across system architectures**
 
 | Data Type | 16-bit | 32-bit | 64-bit | OS Impact |
