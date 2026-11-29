@@ -92,7 +92,7 @@ Data (Global Initialized): 0x555555558020
 This is `data_global_var`'s address, read directly from the program's output
 at runtime.
 
-**Q3. Data segment vs. Text segment — which is lower?**
+**Q3. Data segment vs. Text segment. Which is lower?**
 - Text Code (Function): `0x555555555149`
 - Data (Global Initialized): `0x555555558020`
 
@@ -245,3 +245,73 @@ the standard ELF layout rule: initialized globals (`.data`) are stored before
 uninitialized globals (`.bss`), since `.bss` requires no actual bytes in the
 file and is simply zero-filled by the loader at runtime.
 
+### Task D: Auditing Initialized Data Memory Layouts
+In this task, we examined the active literal data word stored inside our global variable. We inspected the memory layout address directly to determine raw data serialization representations.
+
+```bash
+(gdb) print &data_global_var
+$1 = (int *) 0x555555558020 <data_global_var>
+(gdb) x/wx &data_global_var
+0x555555558020 <data_global_var>:       0x12345678
+(gdb) print text_string_literal
+$2 = 0x555555556008 " Text_Segment_Verification"
+(gdb) x/s text_string_literal
+0x555555556008: " Text_Segment_Verification"
+(gdb) print &text_string_literal
+$3 = (const char **) 0x555555558028 <text_string_literal>
+```
+
+### Task E: Workspace Demobilization
+At last, we terminated the runtime environment cleanly.
+
+```bash
+(gdb) continue
+Continuing.
+Ready for Text/Data segment inspection!
+[Inferior 1 (process 1014) exited normally]
+(gdb) quit
+```
+
+## Conclusion
+
+Across Tasks A–E, we compiled a small C program with debugging symbols
+(`-g`) and used GDB to inspect how a compiled executable is actually laid
+out in memory at runtime, rather than relying on source code alone.
+
+We confirmed that the binary runs on an x86-64, 64-bit, little-endian
+architecture, and that it is built as a Position-Independent Executable:
+every runtime address shared the `0x5555...` prefix characteristic of PIE
+binaries under ASLR, where the OS randomizes the load base within a
+constrained region rather than across the full 64-bit space.
+
+By comparing runtime addresses (Task B) against the section boundaries
+reported by `info files` (Task C), we verified by hand that:
+- executable code (`check_execution`) resides in `.text`,
+- the read-only string literal resides in `.rodata`,
+- the initialized global variable (`data_global_var`) resides in `.data`,
+
+and that these sections are laid out in increasing address order
+`.text` → `.rodata` → `.data` → `.bss` matching the standard ELF memory
+model, where code and read-only data are separated from writable data, and
+uninitialized globals (`.bss`) are placed last since they require no
+stored bytes in the file itself.
+
+Task D extended this further by distinguishing a **pointer variable**
+from the **data it points to**: `text_string_literal` itself (the pointer)
+is stored in `.data` at `0x555555558028`, since it is a writable variable
+with an initial value, while the string content it points to is stored
+separately in `.rodata` at `0x555555556008`, since string literals are
+read-only and immutable at runtime. This distinction is a common point of
+confusion and is worth remembering, since it comes up constantly in
+reversing and exploit work (e.g. format string bugs and GOT/PLT analysis
+depend on knowing exactly which section a pointer vs. its target lives in).
+
+We also observed that GDB's breakpoint placement operates on the compiled
+instruction stream, not literal source line numbers, rounding forward past
+lines (such as comments) that produce no machine code.
+
+Overall, this lab demonstrated practical use of `gcc -g`, `gdb` breakpoints,
+`info files`, `print`, and `x` (examine memory) to move from a source-level
+understanding of a program to a verified, address-level understanding of
+how it is actually mapped into memory — a foundational skill for binary
+exploitation, reverse engineering, and malware analysis.
