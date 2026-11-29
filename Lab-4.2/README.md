@@ -1,5 +1,5 @@
 # Mapping Process Runtime Topography Using Low-Level Hardware Debugging Infrastructure
-
+```c
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -24,7 +24,7 @@ int main() {
         free(heap_ptr);
         return 0;
 }
-
+```
 ## Task A
 ```bash
 gcc -g target_mapping_heap_stack.c -o target_mapping_heap_stack
