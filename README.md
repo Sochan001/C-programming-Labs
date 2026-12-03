@@ -4,7 +4,7 @@ A collection of C programming laboratory exercises, code, and practical work com
 
 This repository documents my progress through the C programming labs, from foundational programming concepts to hands-on experiments with program execution and memory.
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 C-programming-Labs/
@@ -19,7 +19,7 @@ C-programming-Labs/
 
 Each lab folder contains the work and files associated with that laboratory session. The repository will evolve as more exercises and practical work are added.
 
-## 🎯 Goals
+## Goals
 
 - Practice programming in C through hands-on laboratory exercises.
 - Strengthen problem-solving and programming fundamentals.
@@ -27,7 +27,7 @@ Each lab folder contains the work and files associated with that laboratory sess
 - Explore how programs interact with memory and the system at runtime.
 - Keep coursework and practical experiments organized in one place.
 
-## 🧰 Tools
+## Tools
 
 - **Language:** C
 - **Compiler:** GCC
@@ -36,7 +36,7 @@ Each lab folder contains the work and files associated with that laboratory sess
 
 Tools may vary depending on the particular lab.
 
-## 🚀 Compiling and Running
+## Compiling and Running
 
 To compile a C source file using GCC:
 
@@ -62,17 +62,17 @@ Start debugging:
 gdb ./program
 ```
 
-## 🔎 Current Areas of Practice
+## Current Areas of Practice
 
 The labs are intended to support practical learning in C programming. Some exercises also involve working with compiler and debugging tools, inspecting program execution, and understanding memory-related concepts.
 
-## 📌 Notes
+## Notes
 
 - This repository is primarily for learning, practice, and coursework.
 - Solutions and implementations may be refined as my understanding improves.
 - The contents reflect my own lab work and learning progress.
 
-## 👨‍💻 Author
+## Author
 
 **Sochan Dangol**
 
