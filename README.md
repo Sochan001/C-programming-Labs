@@ -14,6 +14,8 @@ C-programming-Labs/
 ├── Lab-4/
 ├── Lab-4.1/
 ├── Lab-4.2/
+├── OS_5_Lab/
+├── OS_6_Lab/
 └── README.md
 ```
 
@@ -79,5 +81,3 @@ The labs are intended to support practical learning in C programming. Some exerc
 GitHub: [@Sochan001](https://github.com/Sochan001)
 
 ---
-
-If you find this repository useful or have suggestions, feel free to explore or share feedback.
