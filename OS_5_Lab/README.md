@@ -1,5 +1,17 @@
 # Classification of C Functions by Arguments and Return Values
 
+## Introduction
+
+What information does a function need from its caller and what should it give back? This lab explores both questions through four small C programs. The first two call functions without arguments. The last two pass the same integers, `5` and `3`, so you can see what changes when the function prints the sum itself or returns it to `main`.
+
+## Learning Objectives
+
+- Read a function definition and identify its parameters and return type.
+- Explain what each `void` means in `void print_smth(void)`.
+- Trace how the arguments in `add(5, 3)` become the parameter values of `a` and `b`, and how the return value reaches `result` in `main`.
+- Choose a return type based on whether the caller needs to use a result after the function call.
+
+
 ## Type 1: Without argument and without return value
 ```
 #include <stdio.h>
@@ -94,3 +106,7 @@ After compiling the program, we get the result:
 ./with_arg_with_return
 Result: 8
 ```
+
+## Conclusion
+
+The four examples show that a function's inputs and its return value are independent choices. For example, `get_fixed_num()` needs no arguments to return `42`. Both addition programs display `8`, but the value takes a different path in each one. `print_sum(5, 3)` prints the sum inside the function. `add(5, 3)` returns it to `main`, where it can be stored, printed, or used in another calculation.
