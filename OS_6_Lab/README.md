@@ -1,5 +1,16 @@
 # Function, Process Creation, Execution and Synchronization
 
+## Introduction
+
+In `3_pid.c`, one parent process creates three children with `fork()`. Each child calls `calculate_sum()` with a different pair of integers, prints its result, and exits. The parent then waits for the children before printing its final message. The numbers 1, 2, and 3 in the output are labels passed to `calculate_sum()`. Linux assigns each child its own process ID.
+
+## Learning Objectives
+
+- Trace a successful `fork()` call using its two return values. The child receives zero, and the parent receives the child's process ID.
+- Follow each child's `return 0` to explain why only the parent reaches the next `fork()` call.
+- Match each child label in the output to the arguments passed to `calculate_sum()`.
+- Explain why the order of the child messages can vary and how three `wait(NULL)` calls let the parent report when all three children have exited.
+
 ```
 #include <stdio.h>
 #include <unistd.h>
@@ -56,4 +67,6 @@ After compiling, we get the result:
 
 [Parent Process] All children finished their work. Exiting.
 ```
+## Conclusion
 
+The three sums stay the same across successful runs because each child receives a fixed pair of integers. Their messages can appear in a different order from the sample because Linux schedules each child independently. Each successful `wait(NULL)` collects the termination status of one child and discards that status. After the third wait, the parent can print its completion message knowing all three children have finished.
