@@ -4,16 +4,19 @@
 
 char log_buffer[50];   
 int log_index = 0;     
-
+pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 void *write_log(void *arg)
 {
     char id = *(char *)arg;          
 
     for (int i = 0; i < 5; i++) {
+        pthread_mutex_lock(&lock);
         int slot = log_index;       
         usleep(100);                 
         log_buffer[slot] = id;      
-        log_index = slot + 1;        
+        log_index = slot + 1;  
+        pthread_mutex_unlock(&lock);
+      
     }
     return NULL;
 }
