@@ -1,23 +1,29 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <semaphore.h>
 
-char log_buffer[50];   
-int log_index = 0;     
-pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+char log_buffer[50];
+int log_index = 0;
+
+sem_t sem; 
+
 void *write_log(void *arg)
 {
-    char id = *(char *)arg;          
+    char id = *(char *)arg;
 
     for (int i = 0; i < 5; i++) {
-        pthread_mutex_lock(&lock);
-        int slot = log_index;       
-        usleep(100);                 
-        log_buffer[slot] = id;      
-        log_index = slot + 1;  
-        pthread_mutex_unlock(&lock);
-      
+
+        sem_wait(&sem);
+
+        int slot = log_index;
+        usleep(100);
+        log_buffer[slot] = id;
+        log_index = slot + 1;
+
+        sem_post(&sem); 
     }
+
     return NULL;
 }
 
@@ -25,6 +31,8 @@ int main(void)
 {
     pthread_t t1, t2, t3;
     char id1 = '1', id2 = '2', id3 = '3';
+
+    sem_init(&sem, 0, 1);  
 
     pthread_create(&t1, NULL, write_log, &id1);
     pthread_create(&t2, NULL, write_log, &id2);
@@ -36,5 +44,8 @@ int main(void)
 
     printf("Log buffer: %s\n", log_buffer);
     printf("Final log_index: %d (expected 15)\n", log_index);
+
+    sem_destroy(&sem);
+
     return 0;
 }
